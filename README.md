@@ -1,103 +1,104 @@
-# CNN ile Göz Hastalığı Sınıflandırması
+# Eye Disease Classification with CNN
 
 
-Bu proje, MRL Eye Dataset kullanarak CNN (Convolutional Neural Network) ile göz hastalıklarını sınıflandırmayı amaçlamaktadır. 
+  This project aims to classify eye diseases with a CNN (Convolutional Neural Network) using the MRL Eye Dataset.
 
-## Proje Hakkında
+  ## About the Project
 
-MRL Eye Dataset'inde bulunan göz görüntülerini "awake" (uyanık) ve "sleepy" (uykulu) olmak üzere iki sınıfa ayıran bir binary classification modeli geliştirdim. Toplam 84,898 görüntü ile çalıştım.
+  I developed a binary classification model that sorts the eye images in the MRL Eye Dataset into two classes: "awake" and "sleepy". I worked with a total of 84,898 images.
 
-**Veri Seti Dağılımı:**
-- Train: 50,937 görüntü
-- Validation: 16,980 görüntü  
-- Test: 16,981 görüntü
-
-
-## Kullanılan Yöntemler
-- **CNN Mimarisi**: Sıfırdan bir Convolutional Neural Network oluşturdum
-- **Data Augmentation**: Rotation, zoom ve horizontal flip teknikleri kullandım
-- **Hiperparametre Optimizasyonu**: 7 farklı konfigürasyon test ettim
-- **Grad-CAM**: Modelin hangi bölgelere odaklandığını görselleştirdim
+  **Dataset Split:**
+  - Train: 50,937 images
+  - Validation: 16,980 images
+  - Test: 16,981 images
 
 
-## Elde Edilen Sonuçlar
-
-Model eğitimi sırasında bazı teknik sorunlar yaşadım ve eğitim tamamlanamadı. Ancak ilk epoch'ta %94.94 validation accuracy elde ettim. Test setinde %53.15 accuracy ile sınıflandırma yapabildim.
-
-**Önemli Bulgular:**
-- Model "awake" sınıfını daha sık tahmin ediyor
-- "Sleepy" sınıfı için yüksek precision (0.95) ama düşük recall (0.05) var
-- Sınıf dengesizliği problemi mevcut
-- Model aslında "awake" sınıfını neredeyse her zaman tahmin ediyor (recall: 1.00).
-
-Neden böyle olmuş olabilir:
-1. **Sınıf dengesizliği**: Veri setinde "awake" sınıfı daha fazla olabilir
-2. **Model eğitimi yetersiz**: Sadece 1 epoch eğitim yapabildim
-3. **Threshold problemi**: 0.5 threshold'u optimal olmayabilir
+  ## Methods Used
+  - **CNN Architecture**: I built a Convolutional Neural Network from scratch
+  - **Data Augmentation**: I used rotation, zoom and horizontal flip
+  - **Hyperparameter Optimization**: I tested 7 different configurations
+  - **Grad-CAM**: I visualized which regions the model focuses on
 
 
-- Gerçek hayatta kullanılabilmesi için model performansının artırılması şart
+  ## Results
 
-## Teknik Detaylar
-   
-### Hiperparametre Optimizasyonu
-7 farklı konfigürasyon test ettim:
-- Baseline model
-- Daha fazla filtre (64, 128, 256)
-- Yüksek dropout (0.5)
-- L2 regularization (0.001)
-- Büyük dense layer (256)
-- Düşük learning rate (0.0001)
-- RMSprop optimizer
+  I ran into some technical problems during training, and the training could not be completed. However, I reached 94.94% validation accuracy in the first epoch. On the test set, I was able to classify with 53.15% accuracy.
+
+  **Key Findings:**
+  - The model predicts the "awake" class more often
+  - The "sleepy" class has high precision (0.95) but low recall (0.05)
+  - There is a class imbalance problem
+  - The model actually predicts "awake" almost every time (recall: 1.00).
+
+  Why this may have happened:
+  1. **Class imbalance**: The "awake" class may be larger in the dataset
+  2. **Insufficient training**: I could only train for 1 epoch
+  3. **Threshold problem**: A 0.5 threshold may not be optimal
 
 
-**Detaylı Metrikler:**
-- Test Accuracy: 53.15%
-- Precision (Awake): 0.52
-- Recall (Awake): 1.00
-- F1-Score (Awake): 0.68
-- Precision (Sleepy): 0.95
-- Recall (Sleepy): 0.05
-- F1-Score (Sleepy): 0.10
+  - The model's performance must improve before it can be used in real life
+
+  ## Technical Details
+
+  ### Hyperparameter Optimization
+  I tested 7 different configurations:
+  - Baseline model
+  - More filters (64, 128, 256)
+  - High dropout (0.5)
+  - L2 regularization (0.001)
+  - Large dense layer (256)
+  - Low learning rate (0.0001)
+  - RMSprop optimizer
+
+
+  **Detailed Metrics:**
+  - Test Accuracy: 53.15%
+  - Precision (Awake): 0.52
+  - Recall (Awake): 1.00
+  - F1-Score (Awake): 0.68
+  - Precision (Sleepy): 0.95
+  - Recall (Sleepy): 0.05
+  - F1-Score (Sleepy): 0.10
+
+
 
 
 - **Framework**: TensorFlow/Keras
-- **Model Boyutu**: ~49.36 MB
+- **Model Size**: ~49.36 MB
 - **Batch Size**: 32
-- **Epochs**: 25 (early stopping ile)
+- **Epochs**: 25 (with early stopping)
 - **Loss Function**: Binary Crossentropy
 - **Callbacks**: EarlyStopping, ModelCheckpoint
 
 
-## Sonuç ve Gelecek Çalışmalar
+## Conclusion and Future Work
 
-Bu projede CNN temellerini öğrendim, hiperparametre optimizasyonu deneyimi kazandım ve model yorumlama tekniklerini uyguladım. 
+In this project, I learned the fundamentals of CNNs, gained experience with hyperparameter optimization, and applied model interpretation techniques.
 
-**Gelecek İyileştirmeler:**
-- Transfer learning (VGG16, ResNet, EfficientNet) denemek
-- Daha gelişmiş data augmentation (Mixup, CutMix)
-- Sınıf dengesizliği için SMOTE veya class weighting
-- Ensemble methods ile performans artırma
-- Cross-validation ile daha güvenilir değerlendirme
+**Future Improvements:**
+- Try transfer learning (VGG16, ResNet, EfficientNet)
+- More advanced data augmentation (Mixup, CutMix)
+- SMOTE or class weighting for class imbalance
+- Improve performance with ensemble methods
+- More reliable evaluation with cross-validation
 
-**Kariyer Hedeflerim:**
-- Psikoloji ve cognitive science alanında uzmanlaşma
-- İnsan davranışı analizi ve yapay zeka entegrasyonu
-- Nöropsikoloji ve beyin-bilgisayar arayüzleri
+**My Career Goals:**
+- Specializing in psychology and cognitive science
+- Human behavior analysis and AI integration
+- Neuropsychology and brain-computer interfaces
 
-**Bu Projenin Gelecekteki Potansiyeli:**
-- **Otomotiv sektörü**: Sürücü yorgunluk tespiti ve güvenlik sistemleri
-- **Sağlık alanı**: Uyku bozuklukları ve nörolojik durumların tespiti
-- **Psikoloji araştırmaları**: Dikkat, yorgunluk ve bilişsel yük analizi
+**Future Potential of This Project:**
+- **Automotive sector**: Driver fatigue detection and safety systems
+- **Healthcare**: Detection of sleep disorders and neurological conditions
+- **Psychology research**: Analysis of attention, fatigue and cognitive load
 
-  
-**Teknik Geliştirmeler:**
-- Transfer learning ile model performansını artırma
-- Gerçek zamanlı video analizi için optimizasyon
-- Web arayüzü ile kullanıcı dostu demo
+
+**Technical Improvements:**
+- Improving model performance with transfer learning
+- Optimization for real-time video analysis
+- A user-friendly demo with a web interface
 
 ## Kaggle Notebook
 https://www.kaggle.com/code/elifia/mrl-eye-dataset-cnn?scriptVersionId=264338901
 
 MRL Eye Dataset: https://www.kaggle.com/code/kimkijun7/mrl-eye-dataset-tf-cnn-with-python
-
